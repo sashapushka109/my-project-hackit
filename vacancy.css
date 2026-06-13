@@ -1,0 +1,99 @@
+
+body {
+    font-family: Arial, sans-serif; 
+    background-color: #eeeeee;     
+    margin: 0;
+    padding: 0;
+}
+
+
+.container {
+    width: 80%;            
+    max-width: 800px;    
+    margin: 0 auto;    
+}
+
+
+header {
+    background-color: #333333;
+    color: white;            
+    text-align: center;        
+    padding: 40px 0;          
+}
+
+
+.support-cards {
+    display: flex;           
+    justify-content: space-between; 
+    margin: 20px 0;            
+}
+
+
+.card {
+    background-color: white;   
+    padding: 15px;             
+    border: 1px solid #ccc;    
+    width: 30%;                
+    text-align: center;        
+}
+
+
+.contact-form {
+    background-color: white;
+    padding: 30px;
+    border: 1px solid #ccc;
+    margin-bottom: 50px;      
+}
+
+
+h2 {
+    color: #333;
+    text-align: center;
+}
+
+
+.form-group {
+    margin-bottom: 15px;      
+}
+
+
+label {
+    display: block;           
+    margin-bottom: 5px;
+    font-weight: bold;         
+}
+
+
+input, select, textarea {
+    width: 100%;               
+    padding: 10px;            
+    border: 1px solid #999;   
+    box-sizing: border-box;   
+}
+
+
+.submit-btn {
+    background-color: #28a745; 
+    color: white;
+    padding: 15px;
+    border: none;            
+    width: 100%;             
+    font-size: 18px;          
+    cursor: pointer;          
+}
+
+
+.submit-btn:hover {
+    background-color: #218838; 
+}
+
+
+@media (max-width: 600px) {
+    .support-cards {
+        flex-direction: column; 
+    }
+    .card {
+        width: 100%;          
+        margin-bottom: 10px;
+    }
+}

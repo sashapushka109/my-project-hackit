@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Реєстрація</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .auth-container {
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .auth-container h2 {
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .btn-submit:hover {
+            background-color: #5566c8;
+        }
+
+        .divider {
+            margin: 20px 0;
+            position: relative;
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            width: 35%;
+            height: 1px;
+            background-color: #ddd;
+        }
+
+        .divider::before { left: 0; }
+        .divider::after { right: 0; }
+
+        /* Контейнер для кнопки Google */
+        .google-btn-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        /* Стилі для стану після успішного входу */
+        .welcome-box {
+            display: none;
+        }
+
+        .welcome-box.active {
+            display: block;
+        }
+
+        .auth-form-wrapper.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="auth-container">
+        <div id="authFormWrapper" class="auth-form-wrapper">
+            <h2>Створити акаунт</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="name">Ім'я</label>
+                    <input type="text" id="name" required placeholder="Ваше ім'я">
+                </div>
+                <div class="form-group">
+                    <label for="email">Електронна пошта</label>
+                    <input type="email" id="email" required placeholder="example@gmail.com">
+                </div>
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-submit">Зареєструватися</button>
+            </form>
+
+            <div class="divider">або</div>
+
+            <div class="google-btn-wrapper">
+                <div id="g_id_onload"
+                     data-client_id="ВАШ_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+                     data-context="signup"
+                     data-ux_mode="popup"
+                     data-callback="handleCredentialResponse"
+                     data-auto_prompt="false">
+                </div>
+                <div class="g_id_signin"
+                     data-type="standard"
+                     data-shape="rounded"
+                     data-theme="outline"
+                     data-text="signup_with"
+                     data-size="large"
+                     data-logo_alignment="left">
+                </div>
+            </div>
+        </div>
+
+        <div id="welcomeBox" class="welcome-box">
+            <h2>Вітаємо на сайті!</h2>
+            <p id="userMessage" style="margin-bottom: 20px; color: #555;"></p>
+            <button onclick="logout()" class="btn-submit" style="background-color: #e53e3e;">Вийти</button>
+        </div>
+    </div>
+
+    <script>
+        // Обробка звичайної форми реєстрації
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            
+            // Імітуємо успішний вхід
+            showWelcomePage(name);
+        });
+
+        // Функція, яку викликає Google після успішного вибору акаунта користувачем
+        function handleCredentialResponse(response) {
+            // response.credential містить зашифрований JWT токен з даними користувача
+            const responsePayload = parseJwt(response.credential);
+
+            console.log("ID: " + responsePayload.sub);
+            console.log('Full Name: ' + responsePayload.name);
+            console.log('Email: ' + responsePayload.email);
+
+            // Відображаємо успішний вхід з ім'ям від Google
+            showWelcomePage(responsePayload.name);
+        }
+
+        // Функція для декодування JWT токена від Google (щоб дістати ім'я)
+        function parseJwt(token) {
+            var base64Url = token.split('.')[1];
+            var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+            var jsonPayload = decodeURIComponent(window.atob(base64).split('').map(function(c) {
+                return '%' + ('0' + c.charCodeAt(0).toString(16)).slice(-2);
+            }).join(''));
+
+            return JSON.parse(jsonPayload);
+        }
+
+        // Перемикання інтерфейсу на "авторизований" стан
+        function showWelcomePage(name) {
+            document.getElementById('authFormWrapper').classList.add('hidden');
+            document.getElementById('welcomeBox').classList.add('active');
+            document.getElementById('userMessage').innerText = `Ви успішно увійшли як: ${name}`;
+        }
+
+        // Функція виходу
+        function logout() {
+            document.getElementById('authFormWrapper').classList.remove('hidden');
+            document.getElementById('welcomeBox').classList.remove('active');
+            document.getElementById('registerForm').reset();
+            
+            // Розлогінення в Google Identity Services
+            google.accounts.id.disableAutoSelect();
+        }
+    </script>
+</body>
+</html

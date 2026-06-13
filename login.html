@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Вхід</title>
+  <style>
+    body { font-family: sans-serif; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; background: #f0f0f0; }
+    .box { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 32px; width: 300px; }
+    h2 { margin: 0 0 20px; }
+    button { width: 100%; padding: 10px; border: none; border-radius: 6px; font-size: 14px; cursor: pointer; }
+    .btn-login { background: #222; color: #fff; margin-bottom: 10px; }
+    .btn-login:hover { background: #444; }
+    .btn-fb { background: #1877f2; color: #fff; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .btn-fb:hover { background: #1464d8; }
+    .divider { text-align: center; color: #aaa; font-size: 13px; margin: 10px 0; }
+    .bottom { text-align: center; font-size: 13px; margin-top: 16px; color: #555; }
+    .bottom a { color: #1877f2; text-decoration: none; }
+    #status { font-size: 13px; margin-top: 10px; padding: 8px; border-radius: 6px; display: none; }
+    .ok  { background: #edfbf0; color: #1a7a3a; }
+    .err { background: #fff0f0; color: #c0392b; }
+
+    .wrap { position: relative; margin-bottom: 12px; }
+    .wrap input {
+      width: 100%; padding: 9px; border: 1px solid #ccc;
+      border-radius: 6px; box-sizing: border-box; font-size: 14px;
+    }
+    .tip {
+      display: none;
+      position: absolute;
+      left: 0; top: calc(100% + 6px);
+      background: #222; color: #fff;
+      font-size: 12px; padding: 7px 11px;
+      border-radius: 6px; white-space: nowrap;
+      z-index: 10; cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    }
+    .tip::before {
+      content: '';
+      position: absolute;
+      top: -5px; left: 14px;
+      width: 0; height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-bottom: 5px solid #222;
+    }
+    .tip:hover { background: #444; }
+  </style>
+</head>
+<body>
+<div class="box">
+  <h2>Вхід</h2>
+
+  <div class="wrap">
+    <input type="email" id="email" placeholder="Email" onfocus="show('tipEmail')" onblur="hide('tipEmail')"/>
+    <div class="tip" id="tipEmail" onmousedown="fill('email', 'ivan@example.com')">
+      ✉️ Приклад: ivan@example.com — клікніть щоб вставити
+    </div>
+  </div>
+
+  <div class="wrap">
+    <input type="password" id="pass" placeholder="Пароль" onfocus="show('tipPass')" onblur="hide('tipPass')"/>
+    <div class="tip" id="tipPass" onmousedown="fill('pass', 'Qwerty123!')">
+      🔒 Ваш пароль від реєстрації — клікніть щоб вставити
+    </div>
+  </div>
+
+  <button class="btn-login">Увійти</button>
+  <div class="divider">або</div>
+  <button class="btn-fb" id="fbBtn" onclick="fbLogin()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.514c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+    Увійти через Facebook
+  </button>
+  <div id="status"></div>
+  <div class="bottom">Немає акаунту? <a href="register.html">Зареєструватись</a></div>
+</div>
+
+<script>
+  function show(id) { document.getElementById(id).style.display = 'block'; }
+  function hide(id) { document.getElementById(id).style.display = 'none'; }
+  function fill(inputId, value) {
+    const el = document.getElementById(inputId);
+    el.value = value;
+    el.focus();
+  }
+
+  const APP_ID = 'YOUR_APP_ID';
+  window.fbAsyncInit = () => FB.init({ appId: APP_ID, cookie: true, version: 'v20.0' });
+  (function(d,s,id){ const js=d.createElement(s); js.id=id; js.src='https://connect.facebook.net/uk_UA/sdk.js'; d.head.appendChild(js); }(document,'script','facebook-jssdk'));
+
+  function fbLogin() {
+    if (APP_ID === 'YOUR_APP_ID') return status('⚠️ Вставте APP_ID з developers.facebook.com', 'err');
+    document.getElementById('fbBtn').textContent = 'Підключення…';
+    FB.login(r => {
+      if (r.authResponse) {
+        FB.api('/me', { fields: 'name,email' }, u => status(`✅ ${u.name} (${u.email || 'email не надано'})`, 'ok'));
+      } else {
+        status('❌ Вхід скасовано', 'err');
+        document.getElementById('fbBtn').textContent = 'Увійти через Facebook';
+      }
+    }, { scope: 'public_profile,email' });
+  }
+
+  function status(msg, cls) {
+    const el = document.getElementById('status');
+    el.textContent = msg; el.className = cls; el.style.display = 'block';
+  }
+
+</script>
+</body>
+</html>

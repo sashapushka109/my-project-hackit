@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Додати вакансію</title>
+    <link rel="stylesheet" href="vacancy.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Портал Вакансій</h1>
+            <p>Знайдіть найкращих фахівців для вашої команди</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="support-cards">
+            <div class="card">
+                <h3>Швидко</h3>
+                <p>Публікація займає менше 2 хвилин.</p>
+            </div>
+            <div class="card">
+                <h3>Охоплення</h3>
+                <p>Вашу пропозицію побачать тисячі кандидатів.</p>
+            </div>
+            <div class="card">
+                <h3>Якість</h3>
+                <p>Тільки перевірені спеціалісти.</p>
+            </div>
+        </section>
+
+        <section class="contact-form">
+            <h2>Розмістити нову вакансію</h2>
+            <form action="#" method="POST">
+                
+                <div class="form-group">
+                    <label for="job-title">Назва посади</label>
+                    <input type="text" id="job-title" name="job-title" placeholder="Наприклад: Іт розробник" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Категорія</label>
+                    <select id="category" name="category">
+                        <option value="it">IT / Розробка</option>
+                        <option value="marketing">Маркетинг</option>
+                        <option value="design">Дизайн</option>
+                        <option value="sales">Продажі</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="salary">Очікувана зарплата ($)</label>
+                    <input type="number" id="salary" name="salary" placeholder="Наприклад: 2000">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Опис вакансії та вимоги</label>
+                    <textarea id="description" name="description" rows="5" placeholder="Опишіть завдання та необхідні навички..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Контактний Email</label>
+                    <input type="email" id="email" name="email" placeholder="hr@company.com" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Опублікувати вакансію</button>
+            </form>
+        </section>
+    </main>
+
+</body>
+</html>

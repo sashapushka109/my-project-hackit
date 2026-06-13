@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UA-Rail International | Потяги до Європи</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">UA-<span>Rail</span></div>
+        <ul>
+            <li><a href="#schedule">Розклад</a></li>
+            <li><a href="#booking">Бронювання</a></li>
+            <li><a href="#facts">Цікаво знати</a></li>
+        
+        </ul>
+    </nav>
+
+    <header>
+        <div class="hero-content">
+            <h1>Відкрий Європу <mark>залізницею</mark></h1>
+            <p>Швидкі та комфортні рейси з України до Польщі, Чехії, Угорщини та Австрії.</p>
+            <blockquote>
+                «Найкращий спосіб побачити Європу — це залізниця»
+            </blockquote>
+            <a href="#booking" class="btn">Забронювати квиток</a>
+        </div>
+    </header>
+
+    <hr>
+
+    <section id="schedule">
+        <h2>Популярні міжнародні рейси</h2>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Маршрут</th>
+                        <th>Номер потяга</th>
+                        <th>Час у дорозі</th>
+                        <th>Періодичність</th>
+                        <th>Ціна від</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Київ — Варшава</strong></td>
+                        <td>№67</td>
+                        <td><time datetime="PT15H02M">15 год 02 хв</time></td>
+                        <td>Щоденно</td>
+                        <td>1800 <abbr title="українська гривня">грн</abbr></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Мукачево — Будапешт</strong></td>
+                        <td>№33</td>
+                        <td><time datetime="PT6H">6 год 00 хв</time></td>
+                        <td>Щоденно</td>
+                        <td>950 <abbr title="українська гривня">грн</abbr></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Львів — Прага</strong></td>
+                        <td><abbr title="Чеський приватний перевізник">RegioJet</abbr></td>
+                        <td><time datetime="PT10H30M">10 год 30 хв</time></td>
+                        <td>Щоденно</td>
+                        <td>1200 <abbr title="українська гривня">грн</abbr></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Київ — Відень</strong></td>
+                        <td>№749</td>
+                        <td><time datetime="PT22H15M">22 год 15 хв</time></td>
+                        <td>Щоденно</td>
+                        <td>2500 <abbr title="українська гривня">грн</abbr> <sup>*</sup></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><small><sup>*</sup> Ціна може змінюватись залежно від сезону та дати бронювання.</small></p>
+        </div>
+    </section>
+
+    <hr>
+
+    <section id="booking">
+        <div class="form-card">
+            <h2>Пошук квитків</h2>
+            <form>
+                <div class="form-group">
+                    <label>Звідки:</label>
+                    <input type="text" placeholder="Наприклад: Київ" required>
+                </div>
+                <div class="form-group">
+                    <label>Куди:</label>
+                    <input type="text" placeholder="Наприклад: Хелм" required>
+                </div>
+                <div class="form-group">
+                    <label>Дата поїздки:</label>
+                    <input type="date" required>
+                </div>
+                <button type="submit" class="btn-submit">Знайти квитки</button>
+            </form>
+        </div>
+    </section>
+
+    <hr>
+
+    <h2 class="photo">Фотографії поїздок</h2>
+    <figure class="slider">
+        <div class="slider-container">
+            <button class="btn-prev" onclick="prevSlide()">&#8249;</button>
+            <img id="slide" src="img/Kyev-1024x682.jpg" alt="Фото поїздки">
+            <button class="btn-next" onclick="nextSlide()">&#8250;</button>
+        </div>
+        <figcaption style="text-align:center; margin-top: 10px; color: #666;">
+            <em>Пасажири UA-Rail у подорожі Україною та Європою</em>
+        </figcaption>
+    </figure>
+<section id="reviews">
+    <h2>Відгуки пасажирів</h2>
+    <div class="reviews-grid">
+
+        <article class="review-card">
+            <header class="review-header">
+                <div class="review-avatar">ОК</div>
+                <div>
+                    <strong>Олена Коваль</strong>
+                    <p>Київ — Варшава</p>
+                </div>
+                <span class="review-stars">★★★★★</span>
+            </header>
+            <blockquote>
+                Чудова подорож! Вагони чисті, персонал привітний. Прибули навіть раніше за розкладом. Рекомендую всім, хто їде до Польщі.
+            </blockquote>
+            <footer>
+                <time datetime="2025-04-12">12 квітня 2025</time>
+            </footer>
+        </article>
+
+        <article class="review-card">
+            <header class="review-header">
+                <div class="review-avatar">МП</div>
+                <div>
+                    <strong>Максим Приходько</strong>
+                    <p>Львів — Прага</p>
+                </div>
+                <span class="review-stars">★★★★☆</span>
+            </header>
+            <blockquote>
+                Зручні місця, є Wi-Fi та розетки. Єдиний мінус — довга зупинка на кордоні. Але загалом дуже задоволений маршрутом.
+            </blockquote>
+            <footer>
+                <time datetime="2025-05-03">3 травня 2025</time>
+            </footer>
+        </article>
+
+        <article class="review-card">
+            <header class="review-header">
+                <div class="review-avatar">НС</div>
+                <div>
+                    <strong>Наталія Савченко</strong>
+                    <p>Мукачево — Будапешт</p>
+                </div>
+                <span class="review-stars">★★★★★</span>
+            </header>
+            <blockquote>
+                Їхала вперше і дуже приємно здивована. Квитки доступні, маршрут зручний. Обов'язково скористаюсь знову цього літа!
+            </blockquote>
+            <footer>
+                <time datetime="2025-05-20">20 травня 2025</time>
+            </footer>
+        </article>
+
+    </div>
+</section>
+    <hr>
+
+    <section id="facts">
+        <h2>Чи знаєте ви, що?</h2>
+        <div class="cards-grid">
+
+            <div class="card">
+                <details>
+                    <summary><strong>Wi-Fi у дорозі</strong></summary>
+                    <p>Більшість сучасних вагонів до Польщі обладнані <em>безкоштовним</em> доступом до інтернету та розетками.</p>
+                </details>
+            </div>
+
+            <div class="card">
+                <details>
+                    <summary><strong>Зміна коліс</strong></summary>
+                    <p>На кордоні потяги піднімають на спеціальних домкратах, щоб змінити вузькі <abbr title="стандарт 1435 мм">європейські колеса</abbr> на широкі <abbr title="стандарт 1520 мм">українські</abbr>.</p>
+                </details>
+            </div>
+
+            <div class="card">
+                <details>
+                    <summary><strong>Еко-подорож</strong></summary>
+                    <p>Подорож потягом викидає в <mark>10 разів менше CO₂</mark>, ніж переліт літаком на ту саму відстань.</p>
+                </details>
+            </div>
+
+        </div>
+    </section>
+
+    <hr>
+
+    <footer>
+        <address>
+            <p>
+                <a href="support.html" class="support">Підтримка</a>
+                <a href="vacancy.html">Залишити вакансію</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Sign in</a>
+            </p>
+        </address>
+
+        <input type="checkbox" id="modal-toggle" />
+        <label for="modal-toggle" class="open-btn">Залишити відгук</label>
+
+        <div class="backdrop">
+            <div class="modal">
+                <label for="modal-toggle" class="close-btn" title="Закрити">✕</label>
+                <p class="modal-title">Ваш відгук</p>
+                <div class="stars">
+                    <input type="radio" name="rating" id="s5" value="5" />
+                    <label for="s5" title="Відмінно">★</label>
+                    <input type="radio" name="rating" id="s4" value="4" />
+                    <label for="s4" title="Добре">★</label>
+                    <input type="radio" name="rating" id="s3" value="3" />
+                    <label for="s3" title="Непогано">★</label>
+                    <input type="radio" name="rating" id="s2" value="2" />
+                    <label for="s2" title="Не дуже">★</label>
+                    <input type="radio" name="rating" id="s1" value="1" />
+                    <label for="s1" title="Погано">★</label>
+                </div>
+                <textarea class="review-input" placeholder="Напишіть свій відгук..."></textarea>
+                <button class="submit-btn">Надіслати відгук</button>
+            </div>
+        </div>
+
+        <p><small>&copy; 2025 UA-Rail International. Всі права захищено.</small></p>
+    </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
